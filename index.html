@@ -1,1328 +1,482 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cariane Team - Consultoria Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Felipe Vicente - Personal Trainer</title>
+    <!-- Fontes limpas e modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Ícones minimalistas (apenas whatsapp e instagram) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-        }
-
-        html {
+            background-color: #f8fafc;  /* cinza claríssimo com leve tom água */
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            color: #1e293b; /* azul escuro para contraste suave */
+            line-height: 1.5;
             scroll-behavior: smooth;
         }
 
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, #000000, #1a1a1a);
-            padding: 20px 5%;
-            border-bottom: 3px solid #f97316;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo h1 {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(45deg, #fff, #f97316);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 40px;
-        }
-
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #f97316;
-        }
-
-        .nav-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn-outline {
-            border: 2px solid #f97316;
-            color: #f97316;
-            padding: 10px 25px;
-            border-radius: 8px;
-            text-decoration: none;
+        /* tipografia limpa */
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
             font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-            display: inline-block;
+            letter-spacing: -0.02em;
         }
 
-        .btn-outline:hover {
-            background: #f97316;
-            color: #000;
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
         }
 
-        .btn-primary {
-            background: #f97316;
-            color: #000;
-            padding: 10px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        .btn-primary:hover {
-            background: #fb923c;
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 80px 5%;
-            background: radial-gradient(circle at top right, #f9731610, #000000);
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
             position: relative;
-            overflow: hidden;
+            display: inline-block;
         }
-
-        .hero::before {
+        h2:after {
             content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, #f9731620, transparent 70%);
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            background: #f9731620;
-            color: #f97316;
-            padding: 8px 16px;
-            border-radius: 50px;
-            display: inline-block;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border: 1px solid #f9731640;
-        }
-
-        .hero h2 {
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .hero h2 span {
-            color: #f97316;
             display: block;
-            font-size: 48px;
+            width: 60px;
+            height: 3px;
+            background: #2dd4bf; /* verde-água */
+            margin-top: 8px;
+            border-radius: 2px;
         }
 
-        .hero p {
-            font-size: 18px;
-            color: #cccccc;
-            margin-bottom: 30px;
-            max-width: 600px;
+        p, li, .text-base {
+            font-weight: 300;
+            color: #334155;
         }
 
-        .hero-stats {
-            display: flex;
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        .stat-item {
-            text-align: left;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: 800;
-            color: #f97316;
-        }
-
-        .stat-label {
-            color: #999;
-            font-size: 14px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        /* Hero Image - Efeito Especial */
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-image::before {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #f9731640, transparent 70%);
-            border-radius: 50%;
-            animation: pulsar 3s infinite ease-in-out;
-        }
-
-        .hero-image::after {
-            content: '';
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border: 2px solid #f9731630;
-            border-radius: 50%;
-            animation: rotacao 10s infinite linear;
-        }
-
-        @keyframes pulsar {
-            0%, 100% { transform: scale(1); opacity: 0.3; }
-            50% { transform: scale(1.1); opacity: 0.5; }
-        }
-
-        @keyframes rotacao {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            max-height: 500px;
-            position: relative;
-            z-index: 2;
-            filter: drop-shadow(0 10px 20px rgba(249, 115, 22, 0.3));
-            transition: all 0.3s;
-        }
-
-        .hero-image img:hover {
-            transform: scale(1.02);
-            filter: drop-shadow(0 20px 30px rgba(249, 115, 22, 0.5));
-        }
-
-        /* Section Titles */
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 42px;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .section-title h2 span {
-            color: #f97316;
-        }
-
-        .section-title p {
-            color: #999;
-            font-size: 18px;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 80px 5%;
-            background: #0f0f0f;
-        }
-
-        .testimonials-container {
-            max-width: 1400px;
+        .container {
+            width: 90%;
+            max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
+            padding: 1rem 0 3rem;
         }
 
-        .testimonial-card {
-            background: #1a1a1a;
-            padding: 30px;
-            border-radius: 15px;
-            border-left: 4px solid #f97316;
+        /* espaçamento generoso entre seções */
+        section {
+            padding: 3rem 0;
         }
 
-        .testimonial-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-        }
-
-        .testimonial-name {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .testimonial-result {
-            color: #f97316;
-            font-weight: 700;
-        }
-
-        .testimonial-text {
-            color: #ccc;
-            line-height: 1.6;
-        }
-
-        /* Gallery */
-        .gallery {
-            padding: 80px 5%;
-        }
-
-        .gallery-grid {
-            max-width: 1400px;
-            margin: 40px auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .gallery-item {
-            background: #1a1a1a;
-            aspect-ratio: 1;
-            border-radius: 10px;
-            border: 2px solid #333;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #666;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-
-        .gallery-item:hover {
-            border-color: #f97316;
-            transform: scale(1.02);
-        }
-
-        .gallery-note {
-            text-align: center;
-            color: #666;
-            font-size: 14px;
-            margin-top: 20px;
-            font-style: italic;
-        }
-
-        /* About */
-        .about {
-            padding: 80px 5%;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
-            position: relative;
+        /* cards e placeholders com sombra muito leve */
+        .card, .placeholder-img {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03), 0 8px 10px -6px rgba(0,0,0,0.02);
             overflow: hidden;
+            transition: all 0.2s ease;
         }
 
-        .about::before {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #f9731610, transparent);
-            border-radius: 50%;
-        }
-
-        .about-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
+        /* BOTÃO PRINCIPAL - laranja forte (destaque) ou verde-água */
+        .btn-whatsapp {
+            display: inline-flex;
             align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .about-stats {
-            font-size: 48px;
-            font-weight: 800;
-            color: #f97316;
-            margin-bottom: 20px;
-        }
-
-        .about-text h3 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        .about-text p {
-            color: #ccc;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        .about-highlight {
-            background: #f9731610;
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #f9731640;
-            font-weight: 500;
-        }
-
-        .about-image {
-            position: relative;
-            display: flex;
             justify-content: center;
-        }
-
-        .about-image::before {
-            content: '';
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            background: linear-gradient(45deg, #f9731620, #ffa50020);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            animation: flutuar 6s infinite ease-in-out;
-        }
-
-        @keyframes flutuar {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-        }
-
-        .about-image img {
-            max-width: 100%;
-            max-height: 450px;
-            position: relative;
-            z-index: 2;
-            filter: drop-shadow(0 15px 25px rgba(249, 115, 22, 0.3));
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-
-        .about-image img:hover {
-            transform: scale(1.02);
-            filter: drop-shadow(0 25px 35px rgba(249, 115, 22, 0.5));
-        }
-
-        /* Achievements */
-        .achievements {
-            padding: 60px 5%;
-            background: #0f0f0f;
-        }
-
-        .achievements-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-        }
-
-        .achievement-card {
-            text-align: center;
-            padding: 30px;
-            background: #1a1a1a;
-            border-radius: 10px;
-            border-bottom: 3px solid #f97316;
-        }
-
-        .achievement-title {
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .achievement-sub {
-            color: #f97316;
-            font-size: 14px;
-        }
-
-        /* For Who Section */
-        .for-who {
-            padding: 80px 5%;
-        }
-
-        .who-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .who-box {
-            background: #1a1a1a;
-            padding: 40px;
-            border-radius: 15px;
-        }
-
-        .who-box h3 {
-            font-size: 28px;
-            margin-bottom: 30px;
-            color: #f97316;
-        }
-
-        .who-list {
-            list-style: none;
-        }
-
-        .who-list li {
-            margin-bottom: 15px;
-            padding-left: 30px;
-            position: relative;
-            color: #ccc;
-        }
-
-        .who-box:first-child .who-list li:before {
-            content: "✅";
-            position: absolute;
-            left: 0;
-        }
-
-        .who-box:last-child .who-list li:before {
-            content: "❌";
-            position: absolute;
-            left: 0;
-        }
-
-        /* Services */
-        .services {
-            padding: 80px 5%;
-            background: #0f0f0f;
-        }
-
-        .services-grid {
-            max-width: 1400px;
-            margin: 40px auto 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .service-card {
-            background: #1a1a1a;
-            padding: 40px;
-            border-radius: 15px;
-            border: 1px solid #333;
-            transition: all 0.3s;
-        }
-
-        .service-card:hover {
-            border-color: #f97316;
-            transform: translateY(-5px);
-        }
-
-        .service-tag {
-            display: inline-block;
-            padding: 4px 12px;
-            background: #f9731620;
-            color: #f97316;
-            border-radius: 50px;
-            font-size: 12px;
+            gap: 0.75rem;
+            background-color: #f97316; /* laranja forte */
+            color: white;
             font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .service-card h4 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .service-desc {
-            color: #999;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .service-for {
-            margin: 20px 0;
-            padding: 15px 0;
-            border-top: 1px solid #333;
-            border-bottom: 1px solid #333;
-        }
-
-        .service-for p {
-            color: #f97316;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .service-for ul {
-            color: #ccc;
-            list-style: none;
-        }
-
-        .service-for li {
-            margin-bottom: 8px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .service-for li:before {
-            content: "•";
-            color: #f97316;
-            position: absolute;
-            left: 0;
-        }
-
-        /* Plans */
-        .plans {
-            padding: 80px 5%;
-        }
-
-        .plans-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .plan-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 50px;
-        }
-
-        .plan-tab {
-            padding: 10px 30px;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #fff;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .plan-tab:hover {
-            border-color: #f97316;
-        }
-
-        .plan-tab.active {
-            background: #f97316;
-            color: #000;
-            border-color: #f97316;
-        }
-
-        .plans-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-        }
-
-        .plan-card {
-            background: #1a1a1a;
-            padding: 30px;
-            border-radius: 15px;
-            position: relative;
-            border: 1px solid #333;
-            transition: all 0.3s;
-        }
-
-        .plan-card:hover {
-            border-color: #f97316;
-            transform: translateY(-5px);
-        }
-
-        .plan-card.best-seller {
-            border: 2px solid #f97316;
-            transform: scale(1.05);
-            z-index: 2;
-        }
-
-        .plan-card.best-seller:hover {
-            transform: scale(1.05) translateY(-5px);
-        }
-
-        .best-seller-badge {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #f97316;
-            color: #000;
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .plan-name {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .plan-price {
-            margin-bottom: 20px;
-        }
-
-        .price-main {
-            font-size: 32px;
-            font-weight: 800;
-            color: #f97316;
-        }
-
-        .price-period {
-            color: #999;
-            font-size: 14px;
-        }
-
-        .price-pix {
-            color: #00ff88;
-            font-size: 14px;
-            margin-top: 5px;
-            padding: 5px 0;
-            border-bottom: 1px solid #333;
-        }
-
-        .plan-features {
-            list-style: none;
-            margin: 20px 0;
-        }
-
-        .plan-features li {
-            margin-bottom: 10px;
-            color: #ccc;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        .plan-features li:before {
-            content: "✅";
-            position: absolute;
-            left: 0;
-        }
-
-        .btn-plan {
-            display: block;
-            background: #f97316;
-            color: #000;
-            text-align: center;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 1rem 2rem;
+            border-radius: 60px;
             text-decoration: none;
-            font-weight: 600;
-            margin-top: 20px;
-            transition: all 0.3s;
-            cursor: pointer;
+            font-size: 1.2rem;
             border: none;
+            cursor: pointer;
+            box-shadow: 0 12px 18px -8px rgba(249, 115, 22, 0.3);
+            transition: background-color 0.15s, transform 0.1s;
+            width: fit-content;
+        }
+        .btn-whatsapp i {
+            font-size: 1.4rem;
+        }
+        .btn-whatsapp:hover {
+            background-color: #ea580c;
+        }
+        .btn-whatsapp:active {
+            transform: scale(0.97);
+        }
+
+        /* botão secundário (cards) - verde-água */
+        .btn-card {
+            display: inline-block;
+            background-color: #2dd4bf; /* verde-água */
+            color: #0f172a;
+            font-weight: 600;
+            padding: 0.85rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            transition: background-color 0.15s;
+            border: none;
+            text-align: center;
             width: 100%;
-            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(45, 212, 191, 0.2);
+        }
+        .btn-card i {
+            margin-right: 8px;
+        }
+        .btn-card:hover {
+            background-color: #14b8a6;
         }
 
-        .btn-plan:hover {
-            background: #fb923c;
-            transform: translateY(-2px);
-        }
-
-        /* CTA */
-        .cta {
-            padding: 80px 5%;
-            background: linear-gradient(135deg, #f97316, #fb923c);
+        /* placeholder visual para imagens */
+        .img-placeholder {
+            background-color: #e2e8f0;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 0.9rem;
             text-align: center;
-            position: relative;
-            overflow: hidden;
+            padding: 2rem 1rem;
+            border: 2px dashed #cbd5e1;
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            transition: background 0.2s;
+        }
+        .img-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #94a3b8;
         }
 
-        .cta::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #ffffff20, transparent);
-            border-radius: 50%;
-            animation: pulsar 4s infinite;
+        /* hero */
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .hero-img .img-placeholder {
+            min-height: 280px;
         }
 
-        .cta h2 {
-            font-size: 48px;
-            color: #000;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
+        /* sobre mim */
+        .sobre-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
-        .cta p {
-            font-size: 18px;
-            color: #1a1a1a;
-            margin-bottom: 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .cta .btn-primary {
-            background: #000;
-            color: #fff;
-            padding: 15px 40px;
-            font-size: 18px;
-            border: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .cta .btn-primary:hover {
-            background: #1a1a1a;
-        }
-
-        /* Footer */
-        .footer {
-            background: #000;
-            padding: 60px 5% 30px;
-            border-top: 1px solid #333;
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
+        /* antes e depois galeria */
+        .galeria-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 60px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
         }
-
-        .footer-section h3 {
-            color: #f97316;
-            margin-bottom: 20px;
+        .galeria-item .img-placeholder {
+            min-height: 180px;
+            padding: 1rem 0.5rem;
         }
-
-        .footer-section p, .footer-section a {
-            color: #999;
-            line-height: 1.6;
-            text-decoration: none;
-        }
-
-        .footer-section a:hover {
-            color: #f97316;
-        }
-
-        .footer-bottom {
+        .legenda {
             text-align: center;
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid #333;
-            color: #666;
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.95rem;
         }
 
-        /* Mobile */
-        @media (max-width: 1024px) {
-            .hero-content,
-            .about-container,
-            .who-container {
-                grid-template-columns: 1fr;
+        /* planos cards */
+        .cards-planos {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .plano-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.05);
+            border: 1px solid #e9f2f0;
+        }
+        .plano-card h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .valor {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0.75rem 0 0.25rem;
+        }
+        .valor small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+        .descricao {
+            color: #475569;
+            min-height: 70px;
+        }
+        .obs-planos {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            background-color: #e6f7f5;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            color: #115e59;
+        }
+
+        /* rodapé */
+        footer {
+            background-color: #eef2f6;
+            border-radius: 48px 48px 0 0;
+            padding: 2.5rem 0 2rem;
+            margin-top: 2rem;
+        }
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            text-align: center;
+        }
+        .footer-name {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+        .footer-contato {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+        .footer-contato a {
+            color: #1e293b;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 400;
+            background: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+        .footer-contato a i {
+            font-size: 1.3rem;
+            color: #2dd4bf;
+        }
+        .footer-contato a:hover {
+            background: #f1f5f9;
+        }
+
+        /* tablet e notebook */
+        @media (min-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .hero-grid {
+                flex-direction: row;
+                align-items: center;
             }
-            
-            .plans-grid,
-            .achievements-grid,
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .hero-content, .hero-img {
+                flex: 1;
             }
-            
-            .nav-links {
-                display: none;
+            .sobre-grid {
+                flex-direction: row;
+                align-items: center;
+            }
+            .sobre-texto, .sobre-img {
+                flex: 1;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .cards-planos {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .plano-card {
+                flex: 1;
+                max-width: 350px;
+            }
+            .footer-info {
+                align-items: flex-start;
+                text-align: left;
+                padding-left: 2rem;
+            }
+            .footer-contato {
+                justify-content: flex-start;
             }
         }
 
-        @media (max-width: 768px) {
-            .plans-grid,
-            .achievements-grid,
-            .gallery-grid,
-            .testimonials-container,
-            .services-grid {
-                grid-template-columns: 1fr;
+        /* notebook/desktop pequeno */
+        @media (min-width: 1024px) {
+            .container { width: 85%; }
+            .galeria-grid {
+                grid-template-columns: repeat(6, 1fr);
             }
-            
-            .hero h2 {
-                font-size: 36px;
+        }
+
+        /* toques extras: foco em conversão */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 16px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            transition: 0.1s;
+        }
+        .whatsapp-float:hover {
+            background-color: #20bd5a;
+            transform: scale(1.05);
+        }
+        /* invisível em desktop? não, mas discreto. otimização: no mobile ele aparece */
+        @media (min-width: 768px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
             }
-            
-            .hero-buttons {
-                flex-direction: column;
-            }
-            
-            .section-title h2 {
-                font-size: 32px;
-            }
-            
-            .nav-buttons {
-                display: none;
-            }
+        }
+
+        /* ajuste fino */
+        hr {
+            border: none;
+            border-top: 1px solid #dae2e9;
+            margin: 2rem 0;
+        }
+        .subtitulo {
+            font-size: 1.2rem;
+            color: #475569;
+            font-weight: 300;
+            margin-top: -0.5rem;
+            margin-bottom: 1.5rem;
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav">
-            <div class="logo">
-                <h1>CARIANE TEAM</h1>
-            </div>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#planos">Planos</a>
-                <a href="#resultados">Resultados</a>
-                <a href="#contato">Contato</a>
-            </div>
-            <div class="nav-buttons">
-                <a href="#planos" class="btn-outline">VER PLANOS</a>
-                <a href="https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20consultoria" target="_blank" class="btn-primary">FALAR NO WHATSAPP</a>
-            </div>
-        </nav>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div>
-                <span class="hero-badge">OVERALL CLASSIC PHYSIQUE</span>
-                <h2>
-                    TOP 1 RIO PRO / NPC
-                    <span>CONSULTORIA ONLINE PERSONALIZADA</span>
-                </h2>
-                <p>Evolua seu shape com estratégia de atleta, treino inteligente e dieta adaptada à sua rotina. Acompanhamento direto pelo WhatsApp com Cariane.</p>
-                <div class="hero-buttons">
-                    <a href="#planos" class="btn-primary">VER PLANOS →</a>
-                    <a href="https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20consultoria" target="_blank" class="btn-outline">FALAR NO WHATSAPP</a>
+    <!-- Botão flutuante de whatsapp (conversão rápida) -->
+    <a href="https://wa.me/5521999999999?text=Olá%20Felipe!%20Vim%20pelo%20site%20e%20quero%20começar%20meus%20treinos" 
+       class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <main class="container">
+        <!-- HERO (primeira tela) -->
+        <section style="padding-top: 1.5rem;">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Felipe Vicente <br><span style="font-size: 0.8em; display: block; font-weight: 300; color: #2c5f5a;">Personal Trainer</span></h1>
+                    <p class="subtitulo">Especialista em treino feminino | Resultados reais para homens e mulheres</p>
+                    <p style="font-size: 1.2rem; max-width: 500px;">Transformo corpos com treino inteligente e dedicação. Resultados que você vê em semanas.</p>
+                    <!-- Botão grande hero -->
+                    <a href="https://wa.me/5521999999999?text=Olá%20Felipe!%20Quero%20transformar%20meu%20corpo" 
+                       class="btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
                 </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">+100</div>
-                        <div class="stat-label">ALUNOS ATIVOS</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">15</div>
-                        <div class="stat-label">ANOS DE EXP</div>
+                <div class="hero-img">
+                    <div class="img-placeholder">
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-user-circle"></i>
+                            <span>insira foto do personal aqui</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="hero-image">
-                <!-- COLOQUE AQUI A FOTO DA CARIANE (formato WEBP) -->
-                <img src="cariane.webp" alt="Cariane" onerror="this.style.display='none'">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="section-title">
-            <h2>QUEM <span>SEGUE O PLANO</span> EVOLUI</h2>
-            <p>Histórias reais de quem confiou no método.</p>
-        </div>
-        <div class="testimonials-container">
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <span class="testimonial-name">Carlos Eduardo</span>
-                    <span class="testimonial-result">-12kg em 3 meses</span>
+        <!-- SOBRE MIM -->
+        <section>
+            <h2>Sobre mim</h2>
+            <div class="sobre-grid">
+                <div class="sobre-texto">
+                    <p style="font-size: 1.1rem; margin-bottom: 1rem;">Formado em Educação Física pela UFRJ. Mais de <strong>8 anos</strong> ajudando mulheres e homens a ganharem forma, força e confiança. Especialista em treino feminino, mas atendo todos os níveis.</p>
+                    <p style="color: #334155;">✓ metodologia baseada em ciência<br>✓ atendimento humanizado<br>✓ foco em resultados duradouros</p>
                 </div>
-                <p class="testimonial-text">"A Cariane mudou minha visão sobre treino. Eu achava que sabia treinar, mas a técnica que ela ensina faz toda diferença. O suporte no WhatsApp é surreal, ela responde rápido e ajusta o que precisa."</p>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <span class="testimonial-name">Mariana Souza</span>
-                    <span class="testimonial-result">Ganho de massa e definição</span>
+                <div class="sobre-img">
+                    <div class="img-placeholder">
+                        <i class="fas fa-dumbbell" style="font-size: 2rem; margin-right: 10px;"></i> foto de treino aqui
+                    </div>
                 </div>
-                <p class="testimonial-text">"Já tentei várias consultorias, mas o Cariane Team foi onde me encontrei. A dieta não é restritiva demais, consigo seguir, e o treino é intenso de verdade. Os resultados vieram rápido."</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Gallery -->
-    <section class="gallery" id="resultados">
-        <div class="section-title">
-            <h2>GALERIA DE <span>RESULTADOS</span></h2>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item">Antes/Depois 1</div>
-            <div class="gallery-item">Antes/Depois 2</div>
-            <div class="gallery-item">Antes/Depois 3</div>
-            <div class="gallery-item">Antes/Depois 4</div>
-        </div>
-        <p class="gallery-note">Resultados variam de pessoa para pessoa e dependem da dedicação individual.</p>
-    </section>
+        <!-- ANTES E DEPOIS -->
+        <section>
+            <h2>Antes e depois</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 1</div></div>
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 2</div></div>
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 3</div></div>
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 4</div></div>
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 5</div></div>
+                <div class="galeria-item"><div class="img-placeholder">antes/depois 6</div></div>
+            </div>
+            <p class="legenda">Resultados reais – com autorização dos alunos.</p>
+        </section>
 
-    <!-- About -->
-    <section class="about" id="sobre">
-        <div class="about-container">
-            <div class="about-text">
-                <div class="about-stats">+100 ALUNOS ATIVOS</div>
-                <h3>QUEM É CARIANE</h3>
-                <p>Sou Cariane, bacharel em Educação Física, pós-graduada em Nutrição e Fisiologia do Esporte, atleta internacional de fisiculturismo e fundadora do Cariane Team. Tenho 15 anos de experiência na musculação e 10 anos no fisiculturismo competitivo, e já ajudei mais de 100 alunos a conquistarem resultados reais em emagrecimento, definição e ganho de massa muscular, aplicando a mesma metodologia que me levou à evolução no fisiculturismo de alto nível.</p>
-                <p class="about-highlight">Meu objetivo é simples e direto: aplicar toda essa experiência para te conduzir com estratégia, acompanhamento e ajustes constantes até que você alcance o resultado que realmente deseja. Seja emagrecer, ganhar massa, ou corpo que elevar sua saúde e fitness.</p>
-            </div>
-            <div class="about-image">
-                <!-- COLOQUE AQUI A FOTO DA CARIANE (formato WEBP) -->
-                <img src="cariane-sobre.webp" alt="Cariane" onerror="this.style.display='none'">
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements -->
-    <section class="achievements">
-        <div class="achievements-grid">
-            <div class="achievement-card">
-                <div class="achievement-title">OVERALL CLASSIC PHYSIQUE</div>
-                <div class="achievement-sub">Campeã Absoluta</div>
-            </div>
-            <div class="achievement-card">
-                <div class="achievement-title">TOP 1 CLASSIC PHYSIQUE</div>
-                <div class="achievement-sub">Rio Pro / NPC (Open C)</div>
-            </div>
-            <div class="achievement-card">
-                <div class="achievement-title">TOP 1 CLASSIC PHYSIQUE</div>
-                <div class="achievement-sub">Mr. Z. Oeste</div>
-            </div>
-            <div class="achievement-card">
-                <div class="achievement-title">TOP 1 BODYBUILDER</div>
-                <div class="achievement-sub">Campeã</div>
-            </div>
-        </div>
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="#planos" class="btn-outline">COMO FUNCIONA →</a>
-        </div>
-    </section>
-
-    <!-- For Who -->
-    <section class="for-who">
-        <div class="who-container">
-            <div class="who-box">
-                <h3>PARA QUEM É</h3>
-                <ul class="who-list">
-                    <li>Quer perder gordura e definir sem passar fome</li>
-                    <li>Busca ganho de massa muscular com qualidade</li>
-                    <li>Quer corrigir postura e evitar lesões no treino</li>
-                    <li>Precisa de motivação e cobrança constante</li>
-                    <li>Quer um plano que se adapte à rotina corrida</li>
-                </ul>
-            </div>
-            <div class="who-box">
-                <h3>PARA QUEM NÃO É</h3>
-                <ul class="who-list">
-                    <li>Procura fórmulas mágicas ou resultados do dia para a noite</li>
-                    <li>Não está disposto a seguir orientações</li>
-                    <li>Acredita que suplemento substitui treino e dieta</li>
-                    <li>Quer apenas 'fichas de treino' sem estratégia</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section class="services">
-        <div class="section-title">
-            <h2>METODOLOGIA</h2>
-            <p>COMO FUNCIONA A METODOLOGIA CARIANE TEAM</p>
-            <span style="color: #999; display: block;">Escolha o serviço ideal para você e evoluça com estratégia, acompanhamento e resultado real.</span>
-        </div>
-
-        <div class="services-grid">
-            <div class="service-card">
-                <span class="service-tag">ENTENDA QUAL É O IDEAL PARA VOCÊ</span>
-                <h4>CONSULTORIA COMPLETA</h4>
-                <p class="service-desc">ACOMPANHAMENTO TOTAL - Indicada para quem busca um acompanhamento completo de treino, alimentação e evolução física, com suporte próximo e ajustes constantes.</p>
-                <div class="service-for">
-                    <p>PARA QUEM É IDEAL:</p>
-                    <ul>
-                        <li>Pessoas que querem emagrecer, definir ou ganhar massa</li>
-                        <li>Quem precisa de orientação em treino e alimentação</li>
-                        <li>Quem busca acompanhamento próximo e feedbacks</li>
-                    </ul>
+        <!-- PLANOS -->
+        <section>
+            <h2>Planos</h2>
+            <div class="cards-planos">
+                <!-- card 1 -->
+                <div class="plano-card">
+                    <h3>Consultoria Online</h3>
+                    <div class="valor">R$ 180<span style="font-size: 1rem;">/mês</span></div>
+                    <p class="descricao">Treino personalizado enviado todo mês + ajustes por WhatsApp.</p>
+                    <a href="https://wa.me/5521999999999?text=Quero%20a%20Consultoria%20Online%20de%20R$180" class="btn-card" target="_blank"><i class="fab fa-whatsapp"></i> Comprar agora</a>
                 </div>
-                <div style="margin-top: 15px;">
-                    <strong style="color: #f97316;">BENEFÍCIOS:</strong>
-                    <ul style="color: #ccc; list-style: none; margin-top: 10px;">
-                        <li>✅ Treino e alimentação totalmente personalizados</li>
-                        <li>✅ Ajustes frequentes conforme evolução</li>
-                        <li>✅ Acompanhamento direto pelo WhatsApp</li>
-                    </ul>
+                <!-- card 2 -->
+                <div class="plano-card">
+                    <h3>Acompanhamento + Treino Online</h3>
+                    <div class="valor">R$ 350<span style="font-size: 1rem;">/mês</span></div>
+                    <p class="descricao">Treino montado + acompanhamento diário, dieta básica e correção de forma.</p>
+                    <a href="https://wa.me/5521999999999?text=Quero%20o%20Acompanhamento%20completo%20de%20R$350" class="btn-card" target="_blank"><i class="fab fa-whatsapp"></i> Comprar agora</a>
                 </div>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20na%20CONSULTORIA%20COMPLETA.%20Poderia%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F', '_blank')">QUERO CONSULTORIA COMPLETA</button>
             </div>
+            <div class="obs-planos">Valores podem mudar. Fale comigo pra pacote personalizado!</div>
+        </section>
+    </main>
 
-            <div class="service-card">
-                <span class="service-tag">FOCO EM TREINO ESTRUTURADO</span>
-                <h4>PRESCRIÇÃO DE TREINO</h4>
-                <p class="service-desc">Indicada para quem já possui acompanhamento nutricional ou boa noção alimentar, mas precisa de um treino eficiente e bem planejado.</p>
-                <div class="service-for">
-                    <p>PARA QUEM É IDEAL:</p>
-                    <ul>
-                        <li>Pessoas que já seguem dieta com nutricionista</li>
-                        <li>Quer um treino estruturado e periodizado</li>
-                        <li>Já tem conhecimento básico de alimentação</li>
-                    </ul>
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container" style="padding-bottom: 1rem;">
+            <div class="footer-info">
+                <span class="footer-name">Felipe Vicente | Personal Trainer Rio de Janeiro</span>
+                <div class="footer-contato">
+                    <a href="https://wa.me/5521999999999" target="_blank"><i class="fab fa-whatsapp"></i> (21) 99999-9999</a>
+                    <a href="https://instagram.com/felipevicentepersonal" target="_blank"><i class="fab fa-instagram"></i> @felipevicentepersonal</a>
                 </div>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20de%20PRESCRI%C3%87%C3%83O%20DE%20TREINO.%20Podemos%20conversar%3F', '_blank')">QUERO PRESCRIÇÃO DE TREINO</button>
+                <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">© 2025 Felipe Vicente – treino inteligente para resultados reais</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Plans -->
-    <section class="plans" id="planos">
-        <div class="plans-header">
-            <h2 class="section-title">ESCOLHA O <span>PLANO IDEAL</span></h2>
-            <p style="color: #999; max-width: 800px; margin: 0 auto;">Após escolher o tipo de acompanhamento ideal para você, selecione o plano que melhor se encaixa na sua rotina e no seu objetivo.</p>
-        </div>
-
-        <div class="plan-tabs">
-            <span class="plan-tab active" onclick="mostrarPlanos('treino', this)">APENAS TREINO</span>
-            <span class="plan-tab" onclick="mostrarPlanos('completa', this)">CONSULTORIA COMPLETA</span>
-        </div>
-
-        <!-- Planos APENAS TREINO -->
-        <div id="planos-treino" class="plans-grid">
-            <!-- Mensal -->
-            <div class="plan-card">
-                <div class="plan-name">MENSAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 272,51</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">ou R$ 260,00 no Pix à vista (Economiza R$ 12,51)</div>
-                </div>
-                <ul class="plan-features">
-                    <li>Treino Personalizado</li>
-                    <li>Acompanhamento Técnico</li>
-                    <li>Suporte WhatsApp</li>
-                    <li>Revisão Quinzenal</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20MENSAL%20de%20APENAS%20TREINO.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Trimestral -->
-            <div class="plan-card">
-                <div class="plan-name">TRIMESTRAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 219,97</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">3x R$ 219,97 ou R$ 625,00 no Pix</div>
-                </div>
-                <ul class="plan-features">
-                    <li>Treino Personalizado</li>
-                    <li>Acompanhamento Técnico</li>
-                    <li>Suporte WhatsApp</li>
-                    <li>Revisão Semanal</li>
-                    <li>Avaliação Mensal</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20TRIMESTRAL%20de%20APENAS%20TREINO.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Semestral (Best Seller) -->
-            <div class="plan-card best-seller">
-                <div class="best-seller-badge">MAIS VENDIDO</div>
-                <div class="plan-name">SEMESTRAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 175,98</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">6x R$ 175,98 ou R$ 1.000,00 no Pix (Economiza R$ 55,85)</div>
-                </div>
-                <ul class="plan-features">
-                    <li>✅ Melhor Custo-Benefício</li>
-                    <li>✅ Planejamento de Longo Prazo</li>
-                    <li>✅ Avaliação de Exames</li>
-                    <li>✅ Suporte Premium</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20SEMESTRAL%20de%20APENAS%20TREINO.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Anual -->
-            <div class="plan-card">
-                <div class="plan-name">ANUAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 167,55</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">12x R$ 167,55 ou R$ 1.900,00 no Pix (Economiza R$ 110,58)</div>
-                </div>
-                <ul class="plan-features">
-                    <li>✅ Transformação Total</li>
-                    <li>✅ Mentoria VIP</li>
-                    <li>✅ Acesso Direto ao Coach</li>
-                    <li>✅ Planejamento Competitivo</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20ANUAL%20de%20APENAS%20TREINO.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-        </div>
-
-        <!-- Planos CONSULTORIA COMPLETA -->
-        <div id="planos-completa" class="plans-grid" style="display: none;">
-            <!-- Mensal -->
-            <div class="plan-card">
-                <div class="plan-name">MENSAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 372,51</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">ou R$ 350,00 no Pix à vista</div>
-                </div>
-                <ul class="plan-features">
-                    <li>Treino Personalizado</li>
-                    <li>Dieta Completa</li>
-                    <li>Suporte WhatsApp Prioritário</li>
-                    <li>Feedback Semanal</li>
-                    <li>Ajustes Imediatos</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20MENSAL%20da%20CONSULTORIA%20COMPLETA.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Trimestral -->
-            <div class="plan-card">
-                <div class="plan-name">TRIMESTRAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 319,97</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">3x R$ 319,97 ou R$ 900,00 no Pix</div>
-                </div>
-                <ul class="plan-features">
-                    <li>Treino Personalizado</li>
-                    <li>Dieta Completa</li>
-                    <li>Suporte WhatsApp Prioritário</li>
-                    <li>Feedback Semanal</li>
-                    <li>Avaliação Completa Mensal</li>
-                    <li>Checkpoint Quinzenal</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20TRIMESTRAL%20da%20CONSULTORIA%20COMPLETA.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Semestral (Best Seller) -->
-            <div class="plan-card best-seller">
-                <div class="best-seller-badge">MAIS VENDIDO</div>
-                <div class="plan-name">SEMESTRAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 247,98</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">6x R$ 247,98 ou R$ 1.400,00 no Pix</div>
-                </div>
-                <ul class="plan-features">
-                    <li>✅ Melhor Custo-Benefício</li>
-                    <li>✅ Planejamento de Longo Prazo</li>
-                    <li>✅ Avaliação de Exames</li>
-                    <li>✅ Suporte Premium</li>
-                    <li>✅ Análise Bioimpedância</li>
-                    <li>✅ Ajustes Imediatos</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20SEMESTRAL%20da%20CONSULTORIA%20COMPLETA.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-            <!-- Anual -->
-            <div class="plan-card">
-                <div class="plan-name">ANUAL</div>
-                <div class="plan-price">
-                    <span class="price-main">R$ 227,55</span>
-                    <span class="price-period">/mês</span>
-                    <div class="price-pix">12x R$ 227,55 ou R$ 2.500,00 no Pix</div>
-                </div>
-                <ul class="plan-features">
-                    <li>✅ Transformação Total</li>
-                    <li>✅ Mentoria VIP</li>
-                    <li>✅ Acesso Direto ao Coach</li>
-                    <li>✅ Planejamento Competitivo</li>
-                    <li>✅ Consultoria Ilimitada</li>
-                    <li>✅ Prioridade Total</li>
-                </ul>
-                <button class="btn-plan" onclick="window.open('https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Tenho%20interesse%20no%20plano%20ANUAL%20da%20CONSULTORIA%20COMPLETA.%20Podemos%20conversar%3F', '_blank')">COMEÇAR AGORA</button>
-            </div>
-        </div>
-
-        <p style="text-align: center; color: #999; margin-top: 40px; font-style: italic;">
-            Quanto maior o período, maior é o compromisso com a evolução e melhores os resultados.
-        </p>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta" id="contato">
-        <h2>COMECE AGORA</h2>
-        <p>Clique em 'Começar agora' para iniciar seu atendimento. Você será direcionado para o contato, onde poderá tirar dúvidas e finalizar sua adesão com segurança.</p>
-        <a href="https://wa.me/5521999999999?text=Ol%C3%A1%20Cariane%21%20Vim%20pelo%20site%20e%20quero%20come%C3%A7ar%20minha%20consultoria%20agora%21" target="_blank" class="btn-primary">COMEÇAR AGORA</a>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>CARIANE TEAM</h3>
-                <p>Consultoria online personalizada com estratégia de atleta, treino inteligente e dieta adaptada à sua rotina.</p>
-            </div>
-            <div class="footer-section">
-                <h3>Links Rápidos</h3>
-                <p><a href="#home">Home</a></p>
-                <p><a href="#sobre">Sobre</a></p>
-                <p><a href="#planos">Planos</a></p>
-                <p><a href="#resultados">Resultados</a></p>
-            </div>
-            <div class="footer-section">
-                <h3>Contato</h3>
-                <p>WhatsApp: <a href="https://wa.me/5521999999999" target="_blank">(21) 99999-9999</a></p>
-                <p>Instagram: @cariane.team</p>
-                <p>Email: contato@carianeteam.com</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 Cariane Team. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script>
-        function mostrarPlanos(tipo, elemento) {
-            // Atualizar abas
-            document.querySelectorAll('.plan-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            elemento.classList.add('active');
-
-            // Esconder todos os planos
-            document.getElementById('planos-treino').style.display = 'none';
-            document.getElementById('planos-completa').style.display = 'none';
-
-            // Mostrar o selecionado
-            if (tipo === 'treino') {
-                document.getElementById('planos-treino').style.display = 'grid';
-            } else {
-                document.getElementById('planos-completa').style.display = 'grid';
-            }
-        }
-
-        // Rolagem suave para links internos
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+    <!-- placeholder de exemplo: os links de whatsapp contêm número fictício (21) 99999-9999. O dono deve substituir -->
 </body>
 </html>
